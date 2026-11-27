@@ -86,16 +86,22 @@ class ProfileRepositoryImpl(
 
     override suspend fun toggleLike(profileId: Int, movie: Movie) {
         val current = movieInteractionDao.getInteraction(profileId, movie.id)?.toDomain()
-        val nextSentiment = if (current?.sentiment == MovieSentiment.LIKED) {
-            MovieSentiment.NONE
-        } else {
+        val isLiking = current?.sentiment != MovieSentiment.LIKED
+        val nextSentiment = if (isLiking) {
             MovieSentiment.LIKED
+        } else {
+            MovieSentiment.NONE
+        }
+        val nextWatched = if (isLiking) {
+            true
+        } else {
+            current?.isWatched ?: false
         }
         persistInteraction(
             profileId = profileId,
             movie = movie,
             sentiment = nextSentiment,
-            isWatched = current?.isWatched ?: false
+            isWatched = nextWatched
         )
     }
 

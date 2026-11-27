@@ -22,14 +22,12 @@ val tmdbToken = localProperties.getProperty(
 android {
     namespace = "com.example.quevemos"
 
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.quevemos"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
